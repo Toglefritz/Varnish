@@ -1,57 +1,43 @@
-# App
+# Varnish App
 
-A Flutter application built with MVC (Model-View-Controller) architecture following Splendid coding standards.
+The Flutter mobile application for Varnish, a living owner's manual for the home.
 
 ## Architecture
 
-This project follows a strict MVC pattern for all screens:
+The app is built on two structural principles that shape how code is organized and how responsibilities are distributed.
 
-### Route (Entry Point)
-- Each screen has a `*_route.dart` file containing a `StatefulWidget`
-- The route's `createState()` method returns the corresponding controller
-- Routes are responsible only for defining the screen entry point
+### MVC Pattern
 
-### Controller (Business Logic)
-- Controllers extend `State<RouteWidget>` and handle all business logic
-- Controllers manage state and call `setState()` to trigger UI updates
-- All event handlers and data manipulation logic belongs in controllers
+Each screen is split into three files with distinct roles:
 
-### View (Presentation)
-- Views are `StatelessWidget` classes that handle only UI presentation
-- Views receive the controller as a parameter for accessing state and methods
-- Views should be "dumb" and purely declarative
+- **Route** (`*_route.dart`): A `StatefulWidget` that serves as the screen's entry point. Its only job is to create the controller via `createState()`.
+- **Controller** (`*_controller.dart`): Extends `State<RouteWidget>` and owns all business logic, state variables, and event handlers. Passes itself to the view for rendering.
+- **View** (`*_view.dart`): A `StatelessWidget` that receives the controller and builds the UI declaratively. Contains no logic beyond presentation.
 
-## Getting Started
+This separation keeps UI code free of business decisions and makes each layer independently readable.
 
-1. Install dependencies:
-   ```bash
-   flutter pub get
-   ```
+### Service-Oriented Architecture
 
-2. Run the application:
-   ```bash
-   flutter run
-   ```
+Reusable capabilities (networking, storage, platform APIs) are structured as services. Services encapsulate a single domain of behavior and are injected into controllers that need them. This keeps controllers focused on screen-level orchestration rather than implementation details of lower-level operations.
 
-## Project Structure
+## State Management
 
-```
-lib/
-├── main.dart                 # Application entry point
-└── screens/
-    └── home/
-        ├── home_route.dart      # Route definition
-        ├── home_controller.dart # Business logic and state
-        └── home_view.dart       # UI presentation
+The app uses `setState()` as the primary state management mechanism. Controllers call `setState()` to trigger view rebuilds. This keeps state flow predictable and avoids the indirection of heavier state management frameworks.
+
+## Localization
+
+All user-facing strings are defined in `lib/l10n/app_en.arb` and accessed through the generated `AppLocalizations` class. No strings are hard-coded in widgets.
+
+To regenerate localization files after editing the ARB:
+
+```bash
+flutter gen-l10n
 ```
 
-## Development Guidelines
+### Linting
 
-- Follow the MVC pattern for all new screens
-- Use `setState()` for state management
-- Extract reusable UI components into separate widget classes
-- Use `Padding` widgets for spacing, not `SizedBox`
-- Maintain 120-character line length
-- Document all public classes and methods
+The project uses `very_good_analysis` for static analysis:
 
-For more detailed coding standards, refer to the project's analysis_options.yaml and linting configuration.
+```bash
+flutter analyze
+```
