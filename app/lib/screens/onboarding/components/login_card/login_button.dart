@@ -2,9 +2,8 @@ part of '../login_card.dart';
 
 /// Full-width filled button that initiates email/password sign-in.
 ///
-/// Displays a loading spinner in place of the label text while the sign-in
-/// request is in progress. The button is disabled during loading to prevent
-/// duplicate submissions.
+/// Displays a loading spinner in place of the label text while the sign-in request is in progress. The button is
+/// disabled during loading to prevent duplicate submissions.
 class _LoginButton extends StatelessWidget {
   const _LoginButton({
     required this.state,

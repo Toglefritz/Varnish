@@ -2,8 +2,8 @@ part of '../login_card.dart';
 
 /// Full-width outlined button that initiates Google sign-in.
 ///
-/// Displays a styled "G" icon alongside the button label. The button is
-/// disabled while a sign-in request is already in progress.
+/// Displays a styled "G" icon alongside the button label. The button is disabled while a sign-in request is already in
+/// progress.
 class _GoogleButton extends StatelessWidget {
   const _GoogleButton({
     required this.state,

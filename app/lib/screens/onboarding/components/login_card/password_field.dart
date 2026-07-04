@@ -2,15 +2,14 @@ part of '../login_card.dart';
 
 /// Renders the password input section within the login card.
 ///
-/// Displays a label above a filled text field with a lock icon prefix and a
-/// visibility toggle suffix. Submitting the field triggers the sign-in action.
+/// Displays a label above a filled text field with a lock icon prefix and a visibility toggle suffix. Submitting the
+/// field triggers the sign-in action.
 class _PasswordField extends StatelessWidget {
   const _PasswordField({
     required this.state,
   });
 
-  /// Controller for accessing the password text editing controller and
-  /// toggling visibility state.
+  /// Controller for accessing the password text editing controller and toggling visibility state.
   final OnboardingController state;
 
   @override

@@ -2,8 +2,8 @@ part of '../login_card.dart';
 
 /// Row containing the "Remember me" checkbox and the "Forgot password?" link.
 ///
-/// The checkbox state is managed by the controller. The forgot-password button
-/// is a placeholder for a future recovery flow.
+/// The checkbox state is managed by the controller. The forgot-password button is a placeholder for a future recovery
+/// flow.
 class _RememberForgotRow extends StatelessWidget {
   const _RememberForgotRow({
     required this.state,

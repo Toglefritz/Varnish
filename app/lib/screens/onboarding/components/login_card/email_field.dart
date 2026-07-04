@@ -2,8 +2,8 @@ part of '../login_card.dart';
 
 /// Renders the email input section within the login card.
 ///
-/// Displays a label above a filled text field with a mail icon prefix.
-/// The field is configured for email address input with autocorrect disabled.
+/// Displays a label above a filled text field with a mail icon prefix. The field is configured for email address input
+/// with autocorrect disabled.
 class _EmailField extends StatelessWidget {
   const _EmailField({
     required this.state,

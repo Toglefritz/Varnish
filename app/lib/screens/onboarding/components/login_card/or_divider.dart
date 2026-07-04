@@ -2,8 +2,8 @@ part of '../login_card.dart';
 
 /// Horizontal divider with centered "OR" text separating sign-in methods.
 ///
-/// Used between the primary login button and the Google sign-in button to
-/// visually distinguish the two authentication paths.
+/// Used between the primary login button and the Google sign-in button to visually distinguish the two authentication
+/// paths.
 class _OrDivider extends StatelessWidget {
   const _OrDivider();
 
