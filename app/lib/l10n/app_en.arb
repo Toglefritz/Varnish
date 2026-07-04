@@ -1,5 +1,5 @@
 {
-  "appTitle": "App",
+  "appTitle": "Varnish",
   "@appTitle": {
     "description": "The title of the application"
   },
@@ -10,5 +10,65 @@
   "lampOn": "ON",
   "@lampOn": {
     "description": "Label for the lamp switch when it is in the on position"
+  },
+  "loginBrandName": "VARNISH",
+  "@loginBrandName": {
+    "description": "Brand name displayed in the login screen header"
+  },
+  "loginTagline": "Care for what keeps\nyour home running.",
+  "@loginTagline": {
+    "description": "Tagline displayed below the brand name on the login screen"
+  },
+  "loginWelcomeTitle": "Welcome back",
+  "@loginWelcomeTitle": {
+    "description": "Heading on the login card"
+  },
+  "loginWelcomeSubtitle": "Log in to your account.",
+  "@loginWelcomeSubtitle": {
+    "description": "Subtitle below the welcome heading on the login card"
+  },
+  "loginEmailLabel": "EMAIL",
+  "@loginEmailLabel": {
+    "description": "Label above the email text field"
+  },
+  "loginEmailHint": "you@example.com",
+  "@loginEmailHint": {
+    "description": "Placeholder text inside the email text field"
+  },
+  "loginPasswordLabel": "PASSWORD",
+  "@loginPasswordLabel": {
+    "description": "Label above the password text field"
+  },
+  "loginPasswordHint": "Enter your password",
+  "@loginPasswordHint": {
+    "description": "Placeholder text inside the password text field"
+  },
+  "loginRememberMe": "Remember me",
+  "@loginRememberMe": {
+    "description": "Label for the remember me checkbox"
+  },
+  "loginForgotPassword": "Forgot password?",
+  "@loginForgotPassword": {
+    "description": "Text for the forgot password link"
+  },
+  "loginButton": "Log In",
+  "@loginButton": {
+    "description": "Text on the primary login button"
+  },
+  "loginOrDivider": "OR",
+  "@loginOrDivider": {
+    "description": "Divider text between the login button and social sign-in options"
+  },
+  "loginGoogleButton": "Continue with Google",
+  "@loginGoogleButton": {
+    "description": "Text on the Google sign-in button"
+  },
+  "loginNewToVarnish": "New to Varnish?",
+  "@loginNewToVarnish": {
+    "description": "Heading on the create account card at the bottom of the login screen"
+  },
+  "loginCreateAccountSubtitle": "Create an account to get started.",
+  "@loginCreateAccountSubtitle": {
+    "description": "Subtitle on the create account card"
   }
 }

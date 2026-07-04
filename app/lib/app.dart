@@ -1,55 +1,44 @@
-/// Root application widget for the app Flutter application.
+/// Root application widget for the Varnish Flutter application.
 ///
-/// This file contains the main application widget that configures the Flutter app with Material Design theming and sets
-/// up the initial route to the home screen following MVC architecture patterns.
+/// Configures Material Design theming, localization, and routes the user to either the login screen or the home screen
+/// based on Firebase Auth state.
 library;
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
 import 'screens/home/home_route.dart';
+import 'screens/login/login_route.dart';
+import 'services/auth_service.dart';
 
 part 'theme/app_theme.dart';
+part 'auth_gate.dart';
 
 /// Root application widget that configures the Flutter app.
 ///
-/// This widget serves as the top-level container for the entire application and is responsible for:
-/// * Setting up the Material Design theme and color scheme
-/// * Configuring the app title and debug settings
-/// * Defining the initial route (home screen)
-/// * Enabling Material 3 design system
-///
-/// The widget follows the StatelessWidget pattern as it contains no mutable state and serves purely as a configuration
-/// container.
+/// This widget sets up theming, localization, and an auth-state gate that directs unauthenticated users to the login
+/// screen and authenticated users to the home screen.
 class App extends StatelessWidget {
   /// Creates the root application widget.
   const App({super.key});
 
-  /// Builds the widget tree for the root application.
-  ///
-  /// Returns a [MaterialApp] configured with:
-  /// * App title derived from the project name
-  /// * Light and dark themes from [_AppTheme]
-  /// * Home route pointing to the main screen
-  /// * Debug banner disabled for cleaner presentation
-  /// * Localization support for multiple languages
-  ///
-  /// The [MaterialApp] provides the foundation for Material Design components and navigation throughout the
-  /// application. Theme switching is handled automatically based on system preferences.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'App',
+      title: 'Varnish',
       debugShowCheckedModeBanner: false,
 
-      // Themes with accessibility support
+      // Themes
       theme: _AppTheme.lightTheme,
       darkTheme: _AppTheme.darkTheme,
-      home: const HomeRoute(),
 
       // Localizations
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+
+      // Auth gate: show login or home based on current auth state.
+      home: const _AuthGate(),
     );
   }
 }
