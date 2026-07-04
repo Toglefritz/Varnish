@@ -7,9 +7,16 @@ part of '../app.dart';
 /// navigation bar uses rounded rectangular indicators.
 class _AppTheme {
   /// The primary seed color used for generating the color scheme.
-  ///
-  /// This amber color drives the accent dots and active indicators visible throughout the UI.
   static const Color _seedColor = Color(0xFF212121);
+
+  /// Softened text color for light mode.
+  ///
+  /// A medium-dark grey that reduces visual weight compared to near-black while maintaining comfortable contrast
+  /// against warm light backgrounds.
+  static const Color _lightTextColor = Color(0xFF3D3D3D);
+
+  /// Softened button background for light mode.
+  static const Color _lightButtonColor = Color(0xFF3D3D3D);
 
   /// Light warm grey used as the scaffold background in light mode.
   static const Color _lightBackground = Color(0xFFF0EDE8);
@@ -79,6 +86,43 @@ class _AppTheme {
           },
         ),
       ),
+      textTheme: ThemeData.light().textTheme.apply(
+            bodyColor: _lightTextColor,
+            displayColor: _lightTextColor,
+          ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: _lightButtonColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(_cardBorderRadius),
+          ),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: _lightButtonColor,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(_cardBorderRadius),
+          ),
+        ),
+      ),
+      iconTheme: const IconThemeData(color: _lightTextColor),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: const BorderSide(color: _lightBorderColor),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: const BorderSide(color: _lightBorderColor),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: BorderSide(color: colorScheme.primary),
+        ),
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: _lightBackground,
         surfaceTintColor: Colors.transparent,
@@ -130,6 +174,20 @@ class _AppTheme {
               fontWeight: FontWeight.w400,
             );
           },
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: const BorderSide(color: _darkBorderColor),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: const BorderSide(color: _darkBorderColor),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(_cardBorderRadius),
+          borderSide: BorderSide(color: colorScheme.primary),
         ),
       ),
       appBarTheme: const AppBarTheme(

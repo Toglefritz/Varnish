@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
 import 'screens/home/home_route.dart';
-import 'screens/login/login_route.dart';
+import 'screens/onboarding/onboarding_route.dart';
 import 'services/auth_service.dart';
 
 part 'theme/app_theme.dart';
@@ -32,6 +32,8 @@ class App extends StatelessWidget {
       // Themes
       theme: _AppTheme.lightTheme,
       darkTheme: _AppTheme.darkTheme,
+      // TODO for testing
+      themeMode: ThemeMode.light,
 
       // Localizations
       localizationsDelegates: AppLocalizations.localizationsDelegates,

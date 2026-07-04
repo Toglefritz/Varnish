@@ -15,7 +15,7 @@
   "@loginBrandName": {
     "description": "Brand name displayed in the login screen header"
   },
-  "loginTagline": "Care for what keeps\nyour home running.",
+  "loginTagline": "Care for what keeps your home running.",
   "@loginTagline": {
     "description": "Tagline displayed below the brand name on the login screen"
   },

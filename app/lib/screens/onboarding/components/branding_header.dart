@@ -29,7 +29,7 @@ class BrandingHeader extends StatelessWidget {
               Icon(
                 Icons.home,
                 size: 64,
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurface,
               ),
               Positioned(
                 top: -4,
@@ -43,14 +43,11 @@ class BrandingHeader extends StatelessWidget {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: Insets.small),
-          child: Text(
-            l10n.loginBrandName,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-              letterSpacing: 4.0,
-            ),
+        Text(
+          l10n.loginBrandName,
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            letterSpacing: 4.0,
           ),
         ),
         Padding(

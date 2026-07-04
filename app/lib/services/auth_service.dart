@@ -8,15 +8,13 @@ import 'package:google_sign_in/google_sign_in.dart';
 class AuthService {
   /// Creates an auth service backed by the provided [FirebaseAuth] instance.
   ///
-  /// Accepts an optional [GoogleSignIn] instance for testing. When omitted, a default instance is created.
+  /// The [GoogleSignIn] singleton is accessed directly via [GoogleSignIn.instance] since v7 uses a singleton pattern
+  /// and no longer exposes a public constructor.
   AuthService({
     FirebaseAuth? firebaseAuth,
-    GoogleSignIn? googleSignIn,
-  })  : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignIn();
+  }) : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
   final FirebaseAuth _firebaseAuth;
-  final GoogleSignIn _googleSignIn;
 
   /// The currently authenticated user, or null if signed out.
   User? get currentUser => _firebaseAuth.currentUser;
@@ -57,18 +55,19 @@ class AuthService {
 
   /// Initiates the Google Sign-In flow and authenticates with Firebase.
   ///
-  /// Returns null if the user cancels the Google sign-in prompt. Throws [FirebaseAuthException] if the Firebase
-  /// authentication step fails.
+  /// Returns null if the user cancels the Google sign-in prompt or if the authentication fails. Throws
+  /// [FirebaseAuthException] if the Firebase credential exchange step fails.
   Future<UserCredential?> signInWithGoogle() async {
-    final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) {
+    final GoogleSignInAccount googleUser;
+    try {
+      googleUser = await GoogleSignIn.instance.authenticate();
+    } on GoogleSignInException {
       return null;
     }
 
-    final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
     final OAuthCredential credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
       idToken: googleAuth.idToken,
     );
 
@@ -86,7 +85,7 @@ class AuthService {
 
   /// Signs out from both Firebase Auth and Google Sign-In.
   Future<void> signOut() async {
-    await _googleSignIn.signOut();
+    await GoogleSignIn.instance.signOut();
     await _firebaseAuth.signOut();
   }
 }

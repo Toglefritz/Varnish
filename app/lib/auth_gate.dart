@@ -22,7 +22,7 @@ class _AuthGate extends StatelessWidget {
           return const HomeRoute();
         }
 
-        return LoginRoute(authService: AuthService());
+        return OnboardingRoute(authService: AuthService());
       },
     );
   }

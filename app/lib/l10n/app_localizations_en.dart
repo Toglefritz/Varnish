@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginBrandName => 'VARNISH';
 
   @override
-  String get loginTagline => 'Care for what keeps\nyour home running.';
+  String get loginTagline => 'Care for what keeps your home running.';
 
   @override
   String get loginWelcomeTitle => 'Welcome back';

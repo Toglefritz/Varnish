@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
 import '../home/home_route.dart';
-import 'login_route.dart';
-import 'login_view.dart';
+import 'onboarding_route.dart';
+import 'onboarding_view.dart';
 
 /// Manages authentication logic and form state for the login screen.
 ///
 /// This controller owns the email/password form state, handles sign-in attempts, and navigates to the home screen on
 /// success. Error messages are surfaced through [errorMessage] for the view to display.
-class LoginController extends State<LoginRoute> {
+class OnboardingController extends State<OnboardingRoute> {
   /// Text controller for the email input field.
   final TextEditingController emailController = TextEditingController();
 
@@ -18,6 +18,10 @@ class LoginController extends State<LoginRoute> {
   final TextEditingController passwordController = TextEditingController();
 
   /// Whether the password field content is obscured.
+  ///
+  /// By default, content entered into the password field will be obscured. However, the use can choose to toggle
+  /// viewing the password field entry in plain text. This boolean determines if the password field entry is obscured or
+  /// if it is visible.
   bool obscurePassword = true;
 
   /// Whether the "remember me" checkbox is checked.
@@ -31,13 +35,6 @@ class LoginController extends State<LoginRoute> {
 
   /// Convenience accessor for the auth service passed through the route.
   AuthService get _authService => widget.authService;
-
-  @override
-  void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
-    super.dispose();
-  }
 
   /// Toggles visibility of the password field.
   void togglePasswordVisibility() {
@@ -76,7 +73,8 @@ class LoginController extends State<LoginRoute> {
     try {
       await _authService.signInWithEmail(email: email, password: password);
       if (!mounted) return;
-      _navigateToHome();
+      
+      await _navigateToHome();
     } on FirebaseAuthException catch (e) {
       setState(() {
         errorMessage = _mapFirebaseError(e.code);
@@ -103,7 +101,7 @@ class LoginController extends State<LoginRoute> {
       final UserCredential? credential = await _authService.signInWithGoogle();
       if (!mounted) return;
       if (credential != null) {
-        _navigateToHome();
+        await _navigateToHome();
       }
     } on FirebaseAuthException catch (e) {
       setState(() {
@@ -120,8 +118,8 @@ class LoginController extends State<LoginRoute> {
 
   /// Navigates to the home screen, replacing the login route so the user cannot navigate back to it with the system
   /// back gesture.
-  void _navigateToHome() {
-    Navigator.pushReplacement(
+  Future<void> _navigateToHome() async {
+    await Navigator.pushReplacement(
       context,
       MaterialPageRoute<void>(
         builder: (BuildContext context) => const HomeRoute(),
@@ -150,5 +148,12 @@ class LoginController extends State<LoginRoute> {
   }
 
   @override
-  Widget build(BuildContext context) => LoginView(this);
+  Widget build(BuildContext context) => OnboardingView(this);
+
+    @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 }
