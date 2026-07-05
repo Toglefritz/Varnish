@@ -43,7 +43,7 @@ class LoginCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: Insets.xxSmall),
+              padding: const EdgeInsets.only(top: Insets.xxs),
               child: Text(
                 context.l10n.loginWelcomeSubtitle,
                 style: context.theme.textTheme.bodyMedium?.copyWith(
@@ -61,7 +61,7 @@ class LoginCard extends StatelessWidget {
                   ),
                 ),
               ),
-           Padding(
+            Padding(
               padding: const EdgeInsets.only(top: Insets.medium),
               child: _EmailField(state: state),
             ),

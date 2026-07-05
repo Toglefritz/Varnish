@@ -1,13 +1,25 @@
 import 'package:flutter/material.dart';
 
 /// Provides [EdgeInsets] values to be used for [Padding] and other, similar widgets.
-// ignore_for_file: public_member_api_docs
 class Insets {
-  static const double xxSmall = 4.0;
-  static const double xSmall = 8.0;
-  static const double small = 16.0;
-  static const double medium = 24.0;
-  static const double large = 32.0;
-  static const double xLarge = 64.0;
-  static const double xxLarge = 96.0;
+  /// Value: **2.0**
+  static const double xxs = 2.0;
+
+  /// Value: **4.0**
+  static const double xs = 4.0;
+
+  /// Value: **8.0**
+  static const double small = 8.0;
+
+  /// Value: **16.0**
+  static const double medium = 16.0;
+
+  /// Value: **24.0**
+  static const double large = 24.0;
+
+  /// Value: **32.0**
+  static const double xLarge = 32.0;
+
+  /// value: **48.0**
+  static const double xxLarge = 48.0;
 }

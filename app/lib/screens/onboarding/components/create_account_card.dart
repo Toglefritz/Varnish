@@ -1,36 +1,32 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
+import '../../../extensions/build_context_extensions.dart';
 import '../../../theme/insets.dart';
 
 /// Bottom card prompting the user to create a new account.
 ///
-/// Displays "New to Varnish?" with a subtitle and a forward chevron, styled as a tappable card. Currently a visual
-/// placeholder for the sign-up flow.
+/// Displays "New to Varnish?" with a subtitle and a forward chevron, styled as a tappable card. Tapping triggers
+/// [onTap] to navigate to the sign-up flow.
 class CreateAccountCard extends StatelessWidget {
   /// Creates the create account card.
   const CreateAccountCard({
-    required this.theme,
-    required this.l10n,
+    required this.onTap,
     super.key,
   });
 
-  /// Theme data for styling.
-  final ThemeData theme;
-
-  /// Localization instance for display strings.
-  final AppLocalizations l10n;
+  /// Callback invoked when the card is tapped.
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = context.theme;
+
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(12.0),
-        onTap: () {
-          // Account creation flow would go here.
-        },
+        onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(Insets.small),
+          padding: const EdgeInsets.all(Insets.medium),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -38,15 +34,15 @@ class CreateAccountCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      l10n.loginNewToVarnish,
+                      context.l10n.loginNewToVarnish,
                       style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: Insets.xxSmall),
+                      padding: const EdgeInsets.only(top: Insets.xxs),
                       child: Text(
-                        l10n.loginCreateAccountSubtitle,
+                        context.l10n.loginCreateAccountSubtitle,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                         ),

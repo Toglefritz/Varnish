@@ -61,4 +61,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginCreateAccountSubtitle => 'Create an account to get started.';
+
+  @override
+  String get createAccountTitle => 'Create Account';
+
+  @override
+  String get createAccountHeading => 'Get started';
+
+  @override
+  String get createAccountSubheading => 'Create your Varnish account.';
+
+  @override
+  String get createAccountEmailLabel => 'EMAIL';
+
+  @override
+  String get createAccountPasswordLabel => 'PASSWORD';
+
+  @override
+  String get createAccountPasswordHint => 'Create a password';
+
+  @override
+  String get createAccountConfirmPasswordLabel => 'CONFIRM PASSWORD';
+
+  @override
+  String get createAccountConfirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get createAccountButton => 'Create Account';
 }

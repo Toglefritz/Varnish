@@ -51,7 +51,7 @@ class BrandingHeader extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: Insets.xSmall),
+          padding: const EdgeInsets.only(top: Insets.xs),
           child: Text(
             l10n.loginTagline,
             textAlign: TextAlign.center,

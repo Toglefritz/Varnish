@@ -41,12 +41,14 @@ class OnboardingView extends StatelessWidget {
                         child: BrandingHeader(l10n: context.l10n),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: Insets.small),
+                        padding: const EdgeInsets.only(top: Insets.small),
                         child: LoginCard(state: state),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: Insets.small),
-                        child: CreateAccountCard(theme: context.theme, l10n: context.l10n),
+                        padding: const EdgeInsets.only(top: Insets.xs, bottom: Insets.medium),
+                        child: CreateAccountCard(
+                          onTap: state.navigateToCreateAccount,
+                        ),
                       ),
                     ],
                   ),

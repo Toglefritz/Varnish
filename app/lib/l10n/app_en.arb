@@ -70,5 +70,41 @@
   "loginCreateAccountSubtitle": "Create an account to get started.",
   "@loginCreateAccountSubtitle": {
     "description": "Subtitle on the create account card"
+  },
+  "createAccountTitle": "Create Account",
+  "@createAccountTitle": {
+    "description": "App bar title on the create account screen"
+  },
+  "createAccountHeading": "Get started",
+  "@createAccountHeading": {
+    "description": "Heading inside the create account form card"
+  },
+  "createAccountSubheading": "Create your Varnish account.",
+  "@createAccountSubheading": {
+    "description": "Subtitle below the heading on the create account form"
+  },
+  "createAccountEmailLabel": "EMAIL",
+  "@createAccountEmailLabel": {
+    "description": "Label above the email field on the create account screen"
+  },
+  "createAccountPasswordLabel": "PASSWORD",
+  "@createAccountPasswordLabel": {
+    "description": "Label above the password field on the create account screen"
+  },
+  "createAccountPasswordHint": "Create a password",
+  "@createAccountPasswordHint": {
+    "description": "Placeholder inside the password field on the create account screen"
+  },
+  "createAccountConfirmPasswordLabel": "CONFIRM PASSWORD",
+  "@createAccountConfirmPasswordLabel": {
+    "description": "Label above the confirm password field on the create account screen"
+  },
+  "createAccountConfirmPasswordHint": "Re-enter your password",
+  "@createAccountConfirmPasswordHint": {
+    "description": "Placeholder inside the confirm password field on the create account screen"
+  },
+  "createAccountButton": "Create Account",
+  "@createAccountButton": {
+    "description": "Text on the submit button of the create account form"
   }
 }

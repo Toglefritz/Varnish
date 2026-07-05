@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+import '../create_account/create_account_route.dart';
 import '../home/home_route.dart';
 import 'onboarding_route.dart';
 import 'onboarding_view.dart';
@@ -73,7 +74,7 @@ class OnboardingController extends State<OnboardingRoute> {
     try {
       await _authService.signInWithEmail(email: email, password: password);
       if (!mounted) return;
-      
+
       await _navigateToHome();
     } on FirebaseAuthException catch (e) {
       setState(() {
@@ -100,6 +101,7 @@ class OnboardingController extends State<OnboardingRoute> {
     try {
       final UserCredential? credential = await _authService.signInWithGoogle();
       if (!mounted) return;
+
       if (credential != null) {
         await _navigateToHome();
       }
@@ -122,7 +124,19 @@ class OnboardingController extends State<OnboardingRoute> {
     await Navigator.pushReplacement(
       context,
       MaterialPageRoute<void>(
-        builder: (BuildContext context) => const HomeRoute(),
+        builder: (_) => const HomeRoute(),
+      ),
+    );
+  }
+
+  /// Navigates to the create account screen.
+  Future<void> navigateToCreateAccount() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => CreateAccountRoute(
+          authService: _authService,
+        ),
       ),
     );
   }
@@ -150,10 +164,11 @@ class OnboardingController extends State<OnboardingRoute> {
   @override
   Widget build(BuildContext context) => OnboardingView(this);
 
-    @override
+  @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
+    
     super.dispose();
   }
 }

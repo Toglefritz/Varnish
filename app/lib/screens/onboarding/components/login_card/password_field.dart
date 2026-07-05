@@ -28,7 +28,7 @@ class _PasswordField extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: Insets.xSmall),
+          padding: const EdgeInsets.only(top: Insets.xs),
           child: TextField(
             controller: state.passwordController,
             obscureText: state.obscurePassword,

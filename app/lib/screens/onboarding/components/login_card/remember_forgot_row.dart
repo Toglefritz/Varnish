@@ -28,7 +28,7 @@ class _RememberForgotRow extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: Insets.xSmall),
+          padding: const EdgeInsets.only(left: Insets.xs),
           child: Text(
             l10n.loginRememberMe,
             style: theme.textTheme.bodySmall,
