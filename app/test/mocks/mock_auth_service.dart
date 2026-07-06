@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 ///
 /// Uses a callback-based approach rather than Mockito matchers to avoid the null-safety issues with `anyNamed` on
 /// non-nullable parameters. Tests configure behavior through the stub methods and verify calls by inspecting
-/// [signInWithEmailCalls] and [signInWithGoogleCalls].
+/// [signInWithEmailCalls] and `signInWithGoogleCalls`.
 class MockAuthService implements AuthService {
   /// Records of all [signInWithEmail] calls as (email, password) pairs.
   final List<({String email, String password})> signInWithEmailCalls = <({String email, String password})>[];

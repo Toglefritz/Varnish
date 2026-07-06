@@ -1,4 +1,5 @@
-library create_account_view;
+/// Presents the account creation form.
+library;
 
 import 'package:flutter/material.dart';
 

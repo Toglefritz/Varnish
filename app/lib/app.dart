@@ -32,8 +32,6 @@ class App extends StatelessWidget {
       // Themes
       theme: _AppTheme.lightTheme,
       darkTheme: _AppTheme.darkTheme,
-      // TODO for testing
-      themeMode: ThemeMode.light,
 
       // Localizations
       localizationsDelegates: AppLocalizations.localizationsDelegates,

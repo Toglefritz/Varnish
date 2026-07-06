@@ -1,4 +1,5 @@
-library login_card;
+/// Card containing the email/password form and sign-in actions.
+library;
 
 import 'package:flutter/material.dart';
 
