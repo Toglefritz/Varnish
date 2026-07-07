@@ -1,18 +1,69 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
+
+    // Household documents live at /households/{householdId}.
+    //
+    // Each household document contains a `members` array of Firebase Auth
+    // UIDs. This array drives all authorization decisions for the household
+    // and its assets.
+    match /households/{householdId} {
+
+      // Any authenticated user can create a household, provided they include
+      // themselves in the members array. This prevents creating orphaned
+      // households that no one can access.
+      allow create: if request.auth != null
+        && request.resource.data.members is list
+        && request.auth.uid in request.resource.data.members;
+
+      // Only existing members can read the household.
+      allow read: if request.auth != null
+        && request.auth.uid in resource.data.members;
+
+      // Only existing members can update the household. The update cannot
+      // remove the requesting user from the members array (prevents locking
+      // yourself out accidentally).
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.members
+        && request.auth.uid in request.resource.data.members;
+
+      // Only existing members can delete the household.
+      allow delete: if request.auth != null
+        && request.auth.uid in resource.data.members;
+
+      // Asset documents live at /households/{householdId}/assets/{assetId}.
       //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 8, 2);
+      // Access is scoped to household members. The householdId field on the
+      // asset must match the parent household's document ID to prevent
+      // cross-household data inconsistencies.
+      match /assets/{assetId} {
+
+        // Only household members can create assets. The asset's householdId
+        // field must match the parent path to maintain referential integrity.
+        allow create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/households/$(householdId))
+              .data.members
+          && request.resource.data.householdId == householdId;
+
+        // Only household members can read assets.
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/households/$(householdId))
+              .data.members;
+
+        // Only household members can update assets. The householdId field
+        // cannot be changed (prevents moving an asset to a different
+        // household via a client write).
+        allow update: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/households/$(householdId))
+              .data.members
+          && request.resource.data.householdId == householdId;
+
+        // Only household members can delete assets.
+        allow delete: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/households/$(householdId))
+              .data.members;
+      }
     }
   }
 }

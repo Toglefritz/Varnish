@@ -15,9 +15,8 @@ const int uiPort = 4000;
 
 /// Directory where emulator data is persisted between sessions.
 ///
-/// This path is relative to the workspace root. The Firebase CLI writes
-/// auth users, Firestore documents, and Storage files here on shutdown
-/// and restores them on the next start.
+/// This path is relative to the workspace root. The Firebase CLI writes auth users, Firestore documents, and Storage
+/// files here on shutdown and restores them on the next start.
 const String emulatorDataDir = '.emulator-data';
 
 /// Starts the Firebase Emulator Suite for local development.
@@ -64,9 +63,8 @@ Future<void> main() async {
     workingDirectory: workspaceRoot,
   );
 
-  // Ensure the Firebase process is terminated when this script is killed.
-  // VS Code sends SIGTERM when stopping a task; without this, the child
-  // process continues running as an orphan.
+  // Ensure the Firebase process is terminated when this script is killed. VS Code sends SIGTERM when stopping a task;
+  // without this, the child process continues running as an orphan.
   void shutdownEmulators() {
     stdout.writeln('');
     stdout.writeln('Shutting down emulators...');
