@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/home/home_route.dart';
 import 'screens/onboarding/onboarding_route.dart';
-import 'services/auth_service.dart';
+import 'services/auth/auth_service.dart';
 
 part 'theme/app_theme.dart';
 part 'auth_gate.dart';

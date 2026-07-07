@@ -1,4 +1,4 @@
-import 'package:app/services/auth_service.dart';
+import 'package:app/services/auth/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 /// Manual mock of [AuthService] for use in tests.
