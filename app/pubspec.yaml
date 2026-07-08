@@ -8,6 +8,7 @@ environment:
   flutter: ">=3.10.0"
 
 dependencies:
+  cloud_firestore: ^6.6.0
   firebase_auth: ^6.5.4
   firebase_core: ^4.11.0
   flutter:
@@ -16,6 +17,8 @@ dependencies:
     sdk: flutter
   google_sign_in: ^7.2.0
   intl: any
+  shared_models:
+    path: ../shared_models
 
 dev_dependencies:
   flutter_test:

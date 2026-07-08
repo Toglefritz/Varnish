@@ -18,9 +18,6 @@ class Household {
   /// present.
   final List<String> members;
 
-  /// Optional physical address of the household.
-  final String? address;
-
   /// Timestamp indicating when this household was first created.
   final DateTime createdAt;
 
@@ -30,7 +27,6 @@ class Household {
     required this.name,
     required this.members,
     required this.createdAt,
-    this.address,
   });
 
   /// Constructs a [Household] from a Firestore document map.
@@ -43,7 +39,6 @@ class Household {
       name: json['name'] as String,
       members: (json['members'] as List<dynamic>).cast<String>(),
       createdAt: DateTime.parse(json['createdAt'] as String),
-      address: json['address'] as String?,
     );
   }
 
@@ -55,7 +50,6 @@ class Household {
       'name': name,
       'members': members,
       'createdAt': createdAt.toIso8601String(),
-      if (address != null) 'address': address,
     };
   }
 }

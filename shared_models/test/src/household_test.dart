@@ -1,3 +1,6 @@
+import 'package:shared_models/shared_models.dart';
+import 'package:test/test.dart';
+
 /// Tests for [Household] serialization.
 ///
 /// These tests validate that [Household.fromJson] and [Household.toJson] correctly convert between Dart objects and the
@@ -5,18 +8,13 @@
 ///
 /// - Parsing a complete document with all fields populated.
 /// - Parsing a document that omits optional fields.
-/// - Verifying the document ID is accepted as a separate parameter rather than
-/// read from the JSON map itself.
+/// - Verifying the document ID is accepted as a separate parameter rather than read from the JSON map itself.
 /// - Serializing a fully populated model and confirming the output map shape.
 /// - Confirming nullable fields are excluded from the output when null.
-/// - Confirming the `id` field is never written into the map (Firestore manages
-/// document IDs externally).
-/// - Round-trip consistency: deserializing a map and re-serializing it produces
-/// an identical map, both with full data and with only required fields.
+/// - Confirming the `id` field is never written into the map (Firestore manages document IDs externally).
+/// - Round-trip consistency: deserializing a map and re-serializing it produces an identical map, both with full data 
+///   and with only required fields.
 /// - The members array is preserved through serialization and deserialization.
-import 'package:shared_models/shared_models.dart';
-import 'package:test/test.dart';
-
 void main() {
   group('Household', () {
     group('fromJson', () {
@@ -24,7 +22,6 @@ void main() {
         final Map<String, dynamic> json = <String, dynamic>{
           'name': 'The Smith Home',
           'members': <String>['uid_1', 'uid_2'],
-          'address': '123 Main St',
           'createdAt': '2025-06-15T10:30:00.000Z',
         };
 
@@ -33,24 +30,7 @@ void main() {
         expect(household.id, 'household_1');
         expect(household.name, 'The Smith Home');
         expect(household.members, <String>['uid_1', 'uid_2']);
-        expect(household.address, '123 Main St');
         expect(household.createdAt, DateTime.utc(2025, 6, 15, 10, 30));
-      });
-
-      test('parses correctly when optional address is null', () {
-        final Map<String, dynamic> json = <String, dynamic>{
-          'name': 'Lake House',
-          'members': <String>['uid_owner'],
-          'createdAt': '2024-01-01T00:00:00.000Z',
-        };
-
-        final Household household = Household.fromJson('household_2', json);
-
-        expect(household.id, 'household_2');
-        expect(household.name, 'Lake House');
-        expect(household.members, <String>['uid_owner']);
-        expect(household.address, isNull);
-        expect(household.createdAt, DateTime.utc(2024));
       });
 
       test('parses members from a dynamic list as Firestore returns', () {
@@ -85,7 +65,6 @@ void main() {
           id: 'household_1',
           name: 'The Smith Home',
           members: const <String>['uid_1', 'uid_2'],
-          address: '123 Main St',
           createdAt: DateTime.utc(2025, 6, 15, 10, 30),
         );
 
@@ -93,25 +72,8 @@ void main() {
 
         expect(json['name'], 'The Smith Home');
         expect(json['members'], <String>['uid_1', 'uid_2']);
-        expect(json['address'], '123 Main St');
         expect(json['createdAt'], '2025-06-15T10:30:00.000Z');
         expect(json.containsKey('id'), isFalse);
-      });
-
-      test('excludes address when it is null', () {
-        final Household household = Household(
-          id: 'household_2',
-          name: 'Lake House',
-          members: const <String>['uid_owner'],
-          createdAt: DateTime.utc(2024),
-        );
-
-        final Map<String, dynamic> json = household.toJson();
-
-        expect(json.containsKey('address'), isFalse);
-        expect(json['name'], 'Lake House');
-        expect(json['members'], <String>['uid_owner']);
-        expect(json['createdAt'], '2024-01-01T00:00:00.000Z');
       });
 
       test('excludes the id field from serialized output', () {
@@ -133,7 +95,6 @@ void main() {
         final Map<String, dynamic> original = <String, dynamic>{
           'name': 'Round Trip Home',
           'members': <String>['uid_1', 'uid_2'],
-          'address': '456 Oak Ave',
           'createdAt': '2025-03-20T08:15:00.000Z',
         };
 
